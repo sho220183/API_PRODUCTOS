@@ -1,7 +1,9 @@
+
 import express from 'express';
 import cors from 'cors';
 
 import productoRoutes from './routes/productoRoutes.js';
+import authRoutes from './routes/authRoutes.js';
 
 const app = express();
 
@@ -27,5 +29,7 @@ app.get('/', (req, res) => {
 
 // Rutas de productos
 app.use('/api/productos', productoRoutes);
+
+app.use('/api/usuarios', authRoutes);
 
 export default app;
